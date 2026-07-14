@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skyline Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js  " defer></script>
+</head>
+<body>
+
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <h1 class="app-title">Skyline</h1>
+    <p class="app-subtitle">Know the sky before you step outside</p>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Search area: where the user types a city and submits it -->
+    <form id="search-form" class="search-form" autocomplete="off">
+      <label for="city-input" class="visually-hidden">City name</label>
+      <input
+        type="text"
+        id="city-input"
+        name="city"
+        class="city-input"
+        placeholder="Search a city, e.g. Lisbon"
+        required
+      >
+      <button type="submit" id="search-btn" class="search-btn">
+        Search
+      </button>
+    </form>
+
+    <!-- Error message area: hidden/empty until JS decides there's a problem -->
+    <p id="error-message" class="error-message" role="alert"></p>
+
+    <!-- Weather card: all fields start as placeholders for JS to fill in later -->
+    <section id="weather-card" class="weather-card" aria-labelledby="city-name">
+
+      <header class="weather-card__top">
+        <div class="weather-card__location">
+          <h2 id="city-name" class="city-name">City Name</h2>
+          <p id="weather-description" class="weather-description">Weather description</p>
+        </div>
+        <img id="weather-icon" class="weather-icon" src="" alt="" width="72" height="72">
+      </header>
+
+      <p class="temperature">
+        <span id="temperature" class="temperature__value">--</span><span class="temperature__unit">°C</span>
+      </p>
+
+      <dl class="weather-details">
+        <div class="weather-details__item">
+          <dt>Humidity</dt>
+          <dd id="humidity">--%</dd>
+        </div>
+        <div class="weather-details__item">
+          <dt>Wind Speed</dt>
+          <dd id="wind-speed">-- km/h</dd>
+        </div>
+      </dl>
+
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Data placeholders only — wire this up with your own API calls.</p>
+  </footer>
+
+</body>
+</html>

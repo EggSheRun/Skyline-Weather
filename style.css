@@ -1,0 +1,255 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --sky-top: #2b6cb0;
+  --sky-mid: #4a90c9;
+  --sky-bottom: #a8d4e8;
+  --ink: #0f2a3d;
+  --ink-soft: #4d6b7d;
+  --paper: #ffffff;
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --accent: #ff9f5b;
+  --error: #c0392b;
+  --error-bg: #fdecea;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-lg: 24px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Full-page gradient sky sitting behind everything else */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  text-align: center;
+  padding: 3rem 1.5rem 1.5rem;
+  color: var(--paper);
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Main layout ---------- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 1.25rem 3rem;
+}
+
+/* ---------- Search form ---------- */
+.search-form {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.city-input {
+  flex: 1;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  outline-offset: 2px;
+}
+
+.city-input::placeholder {
+  color: #8a9ba8;
+}
+
+.search-btn {
+  padding: 0.85rem 1.4rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.search-btn:hover {
+  background: #ff8c3a;
+}
+
+.search-btn:active {
+  transform: scale(0.97);
+}
+
+/* Visible focus states for keyboard users */
+.city-input:focus-visible,
+.search-btn:focus-visible {
+  outline: 2px solid var(--paper);
+}
+
+/* ---------- Error message ---------- */
+.error-message {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--error);
+  text-align: center;
+  min-height: 1.2em;
+}
+
+.error-message:not(:empty) {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--error-bg);
+}
+
+/* ---------- Weather card ---------- */
+.weather-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 20px 40px rgba(15, 42, 61, 0.15);
+}
+
+.weather-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.city-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.weather-description {
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.weather-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.temperature {
+  margin: 1rem 0;
+  line-height: 1;
+}
+
+.temperature__value {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.temperature__unit {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--ink-soft);
+  margin-left: 0.2rem;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(15, 42, 61, 0.1);
+}
+
+.weather-details__item dt {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 0 0 0.2rem;
+}
+
+.weather-details__item dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  text-align: center;
+  padding: 0 1.5rem 2rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Accessibility helper ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Responsive: small phones ---------- */
+@media (max-width: 380px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .weather-card {
+    padding: 1.25rem;
+  }
+
+  .temperature__value {
+    font-size: 3.25rem;
+  }
+}
+
+/* ---------- Respect reduced motion preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
