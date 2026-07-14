@@ -9,6 +9,12 @@ const temperature = document.getElementById("temperature")
 const humidity = document.getElementById("humidity")
 const windSpeed = document.getElementById("wind-speed")
 
+const state = {
+  isLoading: false,
+  data: null,
+  error: null
+}
+
 const weatherElements = {
       cityName: cityName,
       weatherDescription: weatherDescription,
@@ -27,21 +33,23 @@ searchForm.addEventListener("submit", async(event) => {
     errorMessage.textContent = "Please enter a city name"
     return
   }
-  errorMessage.textContent = ""
   
   try {
-    searchBtn.textContent = "Searching..."
+    state.isLoading = true
+    state.error = null
+    render()
     
     const data = await getWeatherData(city)
     
-    updateWeatherUI(data, weatherElements)
+    state.data = data
+    state.isLoading = false
+    render()
     
   } catch(error) {
-    console.error(error.message)
-    errorMessage.textContent = "City not found. Please check the spelling and try again."
-  } finally {
-    searchBtn.textContent = "Search"
-  }
+    state.error = "City not found"
+    state.isLoading = false
+    render()
+  } 
 })
 
 async function getWeatherData(city) {
@@ -69,4 +77,22 @@ function updateWeatherUI(data, elements) {
   
     elements.weatherIcon.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`
     elements.weatherIcon.alt = data.weather[0].description
+}
+
+function render() {
+  if (state.isLoading) {
+    searchBtn.textContent = "Searching..."
+  } else {
+    searchBtn.textContent = "Search"
+  }
+  
+  if (state.error) {
+    errorMessage.textContent = state.error
+  } else {
+    errorMessage.textContent = ""
+  }
+  
+  if (state.data) {
+    updateWeatherUI(state.data, weatherElements)
+  }
 }
