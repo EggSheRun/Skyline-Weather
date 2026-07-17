@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js  " defer></script>
+  <script src="script.js" defer></script>
+   <script src="config.js" defer></script>
 </head>
 <body>
 
@@ -36,10 +37,16 @@
       </button>
     </form>
 
-    <!-- Error message area: hidden/empty until JS decides there's a problem -->
+    <!-- History Container (Added to fix the null reference error) -->
+    <div id="history-container" class="history-container"></div>
+    
+    <!-- Stats Element (Added as a fallback) -->
+    <div id="stats" class="stats-container"></div>
+
+    <!-- Error message area -->
     <p id="error-message" class="error-message" role="alert"></p>
 
-    <!-- Weather card: all fields start as placeholders for JS to fill in later -->
+    <!-- Weather card -->
     <section id="weather-card" class="weather-card" aria-labelledby="city-name">
 
       <header class="weather-card__top">
